@@ -52,7 +52,7 @@ function chips(){const cs={};M.is.forEach(i=>{if(i.country)cs[i.country]=(cs[i.c
  const ch=(grp,val,label,cnt)=>`<button class="chip${S[grp]===val?' on':''}" data-g="${grp}" data-val="${esc(val)}">${esc(label)}${cnt!=null?`<small>${cnt}</small>`:''}</button>`;
  $('#fc').innerHTML=ch('c','','All',M.is.length)+Object.keys(cs).sort((a,b)=>cs[b]-cs[a]||a.localeCompare(b)).map(c=>ch('c',c,c,cs[c])).join('');
  const ec={};M.vs.forEach(v=>{if(v.event)ec[v.event]=(ec[v.event]||0)+1});
- $('#fe').innerHTML=ch('e','','All',M.vs.length)+['Birmingham','Manchester','London'].map(e=>ch('e',e,e,ec[e]||0)).join('');
+ $('#fe').innerHTML=ch('e','','All',M.vs.length)+['London East','Manchester December','Canterbury','Birmingham','Manchester','London'].map(e=>ch('e',e,e,ec[e]||0)).join('');
  $('#fp').innerHTML=['','TikTok','Facebook','Instagram','X'].map(x=>ch('p',x,x||'All')).join('');
  $('#rs').classList.toggle('show',!!(S.e||S.c||S.p||S.q))}
 const SORTS={name:i=>i.name.toLowerCase(),country:i=>i.country,followers:i=>i.followers,tracked:i=>i.x.n,views:i=>i.x.views,eng:i=>i.x.eng};
